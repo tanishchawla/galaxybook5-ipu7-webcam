@@ -118,3 +118,7 @@ For the tested on-demand relay, follow the [desktop configuration](docs/desktop.
 - [Samsung Galaxy Book Linux Fixes](https://github.com/Andycodeman/samsung-galaxy-book-linux-fixes/tree/main/webcam-fix-book5), for Camera Relay and the base webcam setup.
 
 Driver source and tuning binaries are retrieved from their upstream projects or package repositories. Module signing uses the local machine's key.
+
+## Related fixes
+
+See the [Galaxy Book5 Linux overview](https://github.com/tanishchawla/galaxybook5-linux) for speakers and sensors. If Fn+F11 reattaches the sensor but the relay reports a busy device, see [NectarLink isolation and recovery](docs/nectarlink.md).

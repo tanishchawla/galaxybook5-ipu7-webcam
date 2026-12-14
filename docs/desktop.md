@@ -66,3 +66,9 @@ python3 extras/galaxybook-hardware-camera-v10.py --remove
 ```
 
 The script restores backed-up user settings and service state. Its removal check preserves any affected files you edited after installation.
+
+## When reopening leaves a black or corrupted preview
+
+Follow the [NectarLink diagnosis, minimized autostart and rollback](nectarlink.md). The v11 monitor experiment accepted busy buffers but produced corrupted frames and was removed. Keep the v10 monitor configuration.
+
+The older libcamera 0.7.2 software pipeline used OV02E10 colour matrices and an exposure target trial of 2.1, later returned to 1.7. Colour and brightness improved, but moving grain persisted at maximum observed analogue gain. CPU processing removed lines in a preview, median filtering lagged and the FFmpeg denoise comparison showed little difference. These trials are historical. The Intel HAL path uses its own processing. Applying those YAML edits is unnecessary for this guide.
