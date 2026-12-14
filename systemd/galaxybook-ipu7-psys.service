@@ -1,0 +1,12 @@
+[Unit]
+Description=Build and load Galaxy Book IPU7 PSYS
+After=systemd-modules-load.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/galaxybook-ipu7-psys-boot
+RemainAfterExit=yes
+TimeoutStartSec=5min
+
+[Install]
+WantedBy=multi-user.target

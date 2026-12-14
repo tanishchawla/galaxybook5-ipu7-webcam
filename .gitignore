@@ -1,0 +1,11 @@
+/build/
+__pycache__/
+*.ko
+*.ko.*
+*.rpm
+*.bin
+*.aiqb
+*.pem
+*.priv
+*.der
+*.log

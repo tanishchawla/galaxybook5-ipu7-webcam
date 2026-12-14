@@ -1,0 +1,24 @@
+#!/usr/bin/bash
+set -euo pipefail
+
+kernel=$(uname -r)
+if [[ $(</sys/class/dmi/id/product_name) != 960QHA ]]; then
+    printf '%s\n' 'The PSYS boot helper targets Samsung 960QHA.' >&2
+    exit 1
+fi
+if ! modinfo -k "$kernel" intel_ipu7_psys >/dev/null 2>&1; then
+    if [[ ! -r "/lib/modules/$kernel/build/Module.symvers" ]]; then
+        printf 'Install matching kernel-devel for %s before attempting DKMS.\n' "$kernel" >&2
+        exit 1
+    fi
+    modprobe intel_ipu7
+    printf 'Building PSYS for %s through DKMS.\n' "$kernel"
+    dkms install galaxybook-ipu7-psys/1.0 -k "$kernel"
+fi
+modprobe intel_ipu7_psys
+udevadm settle --timeout=10
+if [[ ! -c /dev/ipu7-psys0 ]]; then
+    printf '%s\n' 'PSYS loaded but /dev/ipu7-psys0 is missing. Check the IPU7 kernel journal and initramfs firmware.' >&2
+    exit 1
+fi
+printf 'IPU7 PSYS is ready on %s.\n' "$kernel"
